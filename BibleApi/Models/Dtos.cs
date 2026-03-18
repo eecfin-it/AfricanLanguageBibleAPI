@@ -52,7 +52,8 @@ public record CountryDto(
     string       Country,
     string       CountryCode,
     int          TranslationCount,
-    List<string> Languages
+    List<string> Languages,
+    bool         HasData
 );
 
 /// <summary>A book available within a translation.</summary>
