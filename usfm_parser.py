@@ -12,6 +12,8 @@ Usage:
     python usfm_parser.py --folder path/to/usfm_folder --lang sidama --json output.json
 """
 
+from __future__ import annotations
+
 import re
 import json
 import argparse

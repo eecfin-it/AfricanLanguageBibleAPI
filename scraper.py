@@ -25,6 +25,8 @@ Usage:
     python scraper.py --resume
 """
 
+from __future__ import annotations
+
 import argparse
 import io
 import json
@@ -117,24 +119,26 @@ def fetch_catalog() -> list[dict]:
 
     soup = BeautifulSoup(resp.text, "html.parser")
 
-    # The catalog is a standard HTML table (server-rendered, no JS required)
-    table = soup.find("table")
-    if not table:
+    # The catalog table is the largest table on the page (1500+ rows).
+    # soup.find("table") returns the small header table — pick by row count instead.
+    tables = soup.find_all("table")
+    if not tables:
         raise RuntimeError(
-            "Could not find catalog table on eBible.org/find/ — "
+            "Could not find any table on eBible.org/find/ — "
             "the page structure may have changed."
         )
+    table = max(tables, key=lambda t: len(t.find_all("tr")))
 
     translations = []
     rows = table.find_all("tr")
 
     for row in rows[1:]:  # skip header row
         cells = row.find_all("td")
-        if len(cells) < 4:
+        if len(cells) < 5:
             continue
 
-        # Translation ID lives in a link like details.php?id=amhNTLB
-        link = row.find("a", href=re.compile(r"details\.php"))
+        # Translation ID is in any details.php link (cells 1-4)
+        link = row.find("a", href=lambda h: h and "details.php" in h)
         if not link:
             continue
         id_match = re.search(r"[?&]id=([^&\"'\s]+)", link["href"])
@@ -143,19 +147,19 @@ def fetch_catalog() -> list[dict]:
 
         translation_id = id_match.group(1).strip()
 
-        # Free redistributable = white/no-class row; restricted = gray background
-        row_meta = (row.get("style", "") + " ".join(row.get("class", []))).lower()
-        is_free = not any(k in row_meta for k in ("gray", "grey", "restricted"))
+        # Free = link has class containing "redist"; restricted rows lack it
+        link_classes = " ".join(link.get("class", []))
+        is_free = "redist" in link_classes
 
         texts = [c.get_text(strip=True) for c in cells]
 
         translations.append({
             "translation_id": translation_id,
-            "country":          texts[0] if len(texts) > 0 else "",
-            "language_native":  texts[1] if len(texts) > 1 else "",
-            "language_english": texts[2] if len(texts) > 2 else "",
-            "title_vernacular": texts[3] if len(texts) > 3 else "",
-            "title_english":    texts[4] if len(texts) > 4 else "",
+            "country":          texts[0],   # Territory
+            "language_native":  texts[1],   # Language (native script)
+            "language_english": texts[2],   # Language (English name)
+            "title_vernacular": texts[3],   # Vernacular title
+            "title_english":    texts[4],   # English title
             "is_free":          is_free,
         })
 
