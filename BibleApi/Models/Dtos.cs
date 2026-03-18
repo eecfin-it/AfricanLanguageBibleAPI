@@ -1,6 +1,21 @@
 namespace BibleApi.Models;
 
-// ── Verse responses ───────────────────────────────────────────────────────────
+// ── Universal response envelope ───────────────────────────────────────────────
+
+/// <summary>
+/// Standard API envelope wrapping every response.
+/// List endpoints include pagination fields; single-item endpoints use count=1, totalPages=1.
+/// </summary>
+public record ApiResponse<T>(
+    T    Data,
+    int  Count,
+    long Total,
+    int  Page,
+    int  PageSize,
+    int  TotalPages
+);
+
+// ── Entity DTOs ───────────────────────────────────────────────────────────────
 
 /// <summary>A single Bible verse with full translation and location metadata.</summary>
 public record VerseDto(
@@ -19,19 +34,16 @@ public record VerseDto(
 
 /// <summary>All verses in one chapter.</summary>
 public record ChapterDto(
-    string         TranslationId,
-    string         TranslationName,
-    string         Language,
-    string         Country,
-    string         Book,
-    string         BookCode,
-    int            Chapter,
-    string         Testament,
-    int            VerseCount,
-    IEnumerable<VerseDto> Verses
+    string               TranslationId,
+    string               TranslationName,
+    string               Language,
+    string               Country,
+    string               Book,
+    string               BookCode,
+    int                  Chapter,
+    string               Testament,
+    List<VerseDto>       Verses
 );
-
-// ── Translation / catalog responses ──────────────────────────────────────────
 
 /// <summary>Metadata for one Bible translation.</summary>
 public record TranslationDto(
@@ -47,13 +59,12 @@ public record TranslationDto(
     bool         HasNT
 );
 
-/// <summary>Summary of a country's available Bible translations.</summary>
+/// <summary>A country that has at least one imported Bible translation.</summary>
 public record CountryDto(
     string       Country,
     string       CountryCode,
     int          TranslationCount,
-    List<string> Languages,
-    bool         HasData
+    List<string> Languages
 );
 
 /// <summary>A book available within a translation.</summary>
@@ -61,20 +72,6 @@ public record BookDto(
     string BookCode,
     string BookName,
     string Testament
-);
-
-// ── Search response ───────────────────────────────────────────────────────────
-
-/// <summary>Paginated verse search results.</summary>
-public record SearchResultDto(
-    string                Query,
-    string?               Translation,
-    string?               Country,
-    long                  Total,
-    int                   Page,
-    int                   PageSize,
-    int                   TotalPages,
-    IEnumerable<VerseDto> Results
 );
 
 // ── Error ─────────────────────────────────────────────────────────────────────

@@ -6,7 +6,8 @@ namespace BibleApi.Services;
 
 public class VerseService(IMongoCollection<Verse> collection)
 {
-    public async Task<List<object>> GetBooksAsync(string translationId)
+    public async Task<(List<BookDto> Items, long Total)> GetBooksAsync(
+        string translationId, int page, int pageSize)
     {
         var pipeline = new[]
         {
@@ -14,7 +15,7 @@ public class VerseService(IMongoCollection<Verse> collection)
                 new BsonDocument("translation_id", translationId)),
             new BsonDocument("$group", new BsonDocument
             {
-                { "_id", "$book_code" },
+                { "_id",       "$book_code" },
                 { "bookName",  new BsonDocument("$first", "$book_name") },
                 { "testament", new BsonDocument("$first", "$testament") },
             }),
@@ -22,14 +23,21 @@ public class VerseService(IMongoCollection<Verse> collection)
         };
 
         var cursor = await collection.AggregateAsync<BsonDocument>(pipeline);
-        var docs = await cursor.ToListAsync();
+        var all    = await cursor.ToListAsync();
 
-        return docs.Select(d => (object)new
-        {
-            bookCode = d["_id"].AsString,
-            bookName = d["bookName"].AsString,
-            testament = d["testament"].AsString,
-        }).ToList();
+        long total = all.Count;
+
+        var items = all
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .Select(d => new BookDto(
+                BookCode:  d["_id"].AsString,
+                BookName:  d["bookName"].AsString,
+                Testament: d["testament"].AsString
+            ))
+            .ToList();
+
+        return (items, total);
     }
 
     public async Task<Verse?> GetVerseAsync(
@@ -42,16 +50,17 @@ public class VerseService(IMongoCollection<Verse> collection)
         return await collection.Find(filter).FirstOrDefaultAsync();
     }
 
-    public async Task<List<Verse>> GetChapterAsync(
+    public async Task<(List<Verse> Items, long Total)> GetChapterAsync(
         string translationId, string book, int chapter)
     {
         var filter = BookFilter(translationId, book)
             & Builders<Verse>.Filter.Eq(v => v.Chapter, chapter);
 
-        return await collection.Find(filter).SortBy(v => v.VerseNumber).ToListAsync();
+        var items = await collection.Find(filter).SortBy(v => v.VerseNumber).ToListAsync();
+        return (items, items.Count);
     }
 
-    public async Task<List<Verse>> GetVerseRangeAsync(
+    public async Task<(List<Verse> Items, long Total)> GetVerseRangeAsync(
         string translationId, string book, int chapter, int from, int to)
     {
         var filter = BookFilter(translationId, book)
@@ -59,14 +68,11 @@ public class VerseService(IMongoCollection<Verse> collection)
             & Builders<Verse>.Filter.Gte(v => v.VerseNumber, from)
             & Builders<Verse>.Filter.Lte(v => v.VerseNumber, to);
 
-        return await collection.Find(filter).SortBy(v => v.VerseNumber).ToListAsync();
+        var items = await collection.Find(filter).SortBy(v => v.VerseNumber).ToListAsync();
+        return (items, items.Count);
     }
 
-    /// <summary>
-    /// Search within a specific translation, or across all translations in a country.
-    /// Exactly one of <paramref name="translationId"/> or <paramref name="country"/> must be provided.
-    /// </summary>
-    public async Task<(List<Verse> Results, long Total)> SearchAsync(
+    public async Task<(List<Verse> Items, long Total)> SearchAsync(
         string? translationId, string? country, string query, int page, int pageSize)
     {
         FilterDefinition<Verse> scope = translationId is not null
@@ -77,12 +83,12 @@ public class VerseService(IMongoCollection<Verse> collection)
             & Builders<Verse>.Filter.Regex(v => v.Text, new BsonRegularExpression(query, "i"));
 
         var total = await collection.CountDocumentsAsync(filter);
-        var results = await collection.Find(filter)
+        var items = await collection.Find(filter)
             .Skip((page - 1) * pageSize)
             .Limit(pageSize)
             .ToListAsync();
 
-        return (results, total);
+        return (items, total);
     }
 
     private static FilterDefinition<Verse> BookFilter(string translationId, string book) =>

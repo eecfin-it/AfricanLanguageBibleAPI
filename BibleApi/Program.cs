@@ -30,27 +30,27 @@ builder.Services.AddSwaggerGen(c =>
             ## African Language Bible API
 
             A REST API serving Bible translations for **50+ African languages** across the continent.
-            Data is sourced from [eBible.org](https://ebible.org) (freely redistributable translations only)
-            and stored in MongoDB for fast verse lookup and full-text search.
+            Data sourced from [eBible.org](https://ebible.org) (freely redistributable translations only).
+
+            ### Every response is wrapped in a standard envelope
+            ```json
+            {
+              "data":       <object | array>,
+              "count":      <items in this page>,
+              "total":      <total items matching the query>,
+              "page":       <current page (1-based)>,
+              "pageSize":   <max items per page>,
+              "totalPages": <ceil(total / pageSize)>
+            }
+            ```
 
             ### Workflow
             1. **Discover** — `GET /api/countries` → pick a country
-            2. **Browse** — `GET /api/translations?country=Ethiopia` → pick a translation ID
+            2. **Browse** — `GET /api/translations?country=Ethiopia` → pick a `translationId`
             3. **Read** — `GET /api/chapter`, `GET /api/verse`, `GET /api/verse/range`
             4. **Search** — `GET /api/search?translation=<id>&q=<term>`
-
-            ### Translation IDs
-            Translation IDs (e.g. `amhNTLB`, `orombt`, `tirNT`) come from eBible.org's catalog.
-            Always obtain them from `/api/translations` before querying verses.
-
-            ### Supported scripts
-            Search (`q` parameter) supports **Unicode** including Ethiopic (Ge'ez), Arabic, and Latin scripts.
             """,
-        Contact = new OpenApiContact
-        {
-            Name = "African Bible API",
-            Url  = new Uri("https://github.com/africanBibleAPI"),
-        },
+        Contact = new OpenApiContact { Name = "African Bible API" },
         License = new OpenApiLicense
         {
             Name = "Data: CC BY 4.0 (eBible.org) — API: MIT",
@@ -58,16 +58,11 @@ builder.Services.AddSwaggerGen(c =>
         },
     });
 
-    // Include XML doc comments from model summary tags
     var xmlFile = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
     var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
-    if (File.Exists(xmlPath))
-        c.IncludeXmlComments(xmlPath);
+    if (File.Exists(xmlPath)) c.IncludeXmlComments(xmlPath);
 
-    // Enable [SwaggerOperation] / [SwaggerResponse] annotations
     c.EnableAnnotations();
-
-    // Group endpoints alphabetically within each tag
     c.OrderActionsBy(api => api.RelativePath);
 });
 
@@ -83,16 +78,23 @@ app.UseSwagger();
 app.UseSwaggerUI(c =>
 {
     c.SwaggerEndpoint("/swagger/v1/swagger.json", "African Bible API v1");
-    c.DocumentTitle  = "African Bible API";
-    c.RoutePrefix    = "swagger";
+    c.DocumentTitle = "African Bible API";
     c.DefaultModelsExpandDepth(2);
-    c.DefaultModelExpandDepth(2);
     c.DisplayRequestDuration();
     c.EnableDeepLinking();
 });
 
-// Redirect root → swagger
 app.MapGet("/", () => Results.Redirect("/swagger")).ExcludeFromDescription();
+
+// ── Response helpers ───────────────────────────────────────────────────────────
+
+// Paginated list
+static ApiResponse<List<T>> Paged<T>(List<T> items, long total, int page, int pageSize) =>
+    new(items, items.Count, total, page, pageSize,
+        pageSize > 0 ? (int)Math.Ceiling((double)total / pageSize) : 1);
+
+// Single item
+static ApiResponse<T> Single<T>(T item) => new(item, 1, 1, 1, 1, 1);
 
 // ── DTO mappers ────────────────────────────────────────────────────────────────
 static VerseDto ToVerseDto(Verse v) => new(
@@ -109,91 +111,117 @@ static TranslationDto ToTranslationDto(Translation t) => new(
 );
 
 // ════════════════════════════════════════════════════════════════════════════
-// TAG: Catalog
+// CATALOG — countries
 // ════════════════════════════════════════════════════════════════════════════
 
-app.MapGet("/api/countries", async (TranslationService svc) =>
-    Results.Ok(await svc.GetCountriesAsync()))
-    .WithTags("Catalog")
-    .WithName("GetCountries")
-    .WithSummary("List all countries")
-    .WithDescription("""
-        Returns every African country that has at least one imported Bible translation,
-        along with its ISO country code, total translation count, and the list of
-        language names available in that country.
+app.MapGet("/api/countries", async (
+    TranslationService svc,
+    int page     = 1,
+    int pageSize = 50) =>
+{
+    page     = Math.Max(1, page);
+    pageSize = Math.Clamp(pageSize, 1, 100);
+    var (items, total) = await svc.GetCountriesAsync(page, pageSize);
+    return Results.Ok(Paged(items, total, page, pageSize));
+})
+.WithTags("Catalog")
+.WithName("GetCountries")
+.WithSummary("List countries with imported Bibles")
+.WithDescription("""
+    Returns only African countries that have **at least one Bible translation imported**.
+    Sorted alphabetically. Supports pagination.
 
-        Use the returned country names as the `country` filter in `GET /api/translations`.
-        """)
-    .Produces<List<CountryDto>>();
+    | Parameter  | Default | Description         |
+    |------------|---------|---------------------|
+    | `page`     | `1`     | Page number          |
+    | `pageSize` | `50`    | Results per page (max 100) |
+    """)
+.Produces<ApiResponse<List<CountryDto>>>();
+
+// ════════════════════════════════════════════════════════════════════════════
+// CATALOG — translations
+// ════════════════════════════════════════════════════════════════════════════
 
 app.MapGet("/api/translations", async (
     TranslationService svc,
     string? country  = null,
-    string? language = null) =>
+    string? language = null,
+    int     page     = 1,
+    int     pageSize = 20) =>
 {
-    var list = await svc.GetTranslationsAsync(country, language);
-    return list.Count > 0
-        ? Results.Ok(list.Select(ToTranslationDto))
+    page     = Math.Max(1, page);
+    pageSize = Math.Clamp(pageSize, 1, 100);
+    var (items, total) = await svc.GetTranslationsAsync(country, language, page, pageSize);
+
+    return total > 0
+        ? Results.Ok(Paged(items.Select(ToTranslationDto).ToList(), total, page, pageSize))
         : Results.NotFound(new ErrorDto("No translations found for the given filters"));
 })
 .WithTags("Catalog")
 .WithName("GetTranslations")
 .WithSummary("List translations (filterable by country / language)")
 .WithDescription("""
-    Returns all imported translations. Both query parameters are optional and
-    support case-insensitive partial matching (regex).
+    Returns imported translations. Both filters are optional and case-insensitive.
 
-    | Parameter  | Example          | Description                  |
-    |------------|------------------|------------------------------|
-    | `country`  | `Ethiopia`       | Filter by country name        |
-    | `language` | `Amharic`        | Filter by English language name |
-
-    Use the `translationId` from results as the primary key for verse endpoints.
+    | Parameter  | Example     | Description                        |
+    |------------|-------------|------------------------------------|
+    | `country`  | `Ethiopia`  | Filter by country name              |
+    | `language` | `Amharic`   | Filter by language name             |
+    | `page`     | `1`         | Page number                         |
+    | `pageSize` | `20`        | Results per page (max 100)          |
     """)
-.Produces<List<TranslationDto>>()
+.Produces<ApiResponse<List<TranslationDto>>>()
 .Produces<ErrorDto>(StatusCodes.Status404NotFound);
 
 app.MapGet("/api/translations/{id}", async (string id, TranslationService svc) =>
 {
     var t = await svc.GetTranslationAsync(id);
     return t is not null
-        ? Results.Ok(ToTranslationDto(t))
+        ? Results.Ok(Single(ToTranslationDto(t)))
         : Results.NotFound(new ErrorDto($"Translation '{id}' not found"));
 })
 .WithTags("Catalog")
 .WithName("GetTranslation")
 .WithSummary("Get one translation by ID")
 .WithDescription("""
-    Returns the metadata record for a single translation.
-
-    | Parameter | Example    | Description             |
-    |-----------|------------|-------------------------|
-    | `id`      | `amhNTLB`  | eBible.org translation ID |
+    | Parameter | Example    | Description               |
+    |-----------|------------|---------------------------|
+    | `id`      | `amhNTLB`  | eBible.org translation ID  |
     """)
-.Produces<TranslationDto>()
+.Produces<ApiResponse<TranslationDto>>()
 .Produces<ErrorDto>(StatusCodes.Status404NotFound);
 
-app.MapGet("/api/translations/{id}/books", async (string id, VerseService svc) =>
+app.MapGet("/api/translations/{id}/books", async (
+    string id,
+    VerseService svc,
+    int page     = 1,
+    int pageSize = 66) =>
 {
-    var books = await svc.GetBooksAsync(id);
-    return books.Count > 0
-        ? Results.Ok(books)
+    page     = Math.Max(1, page);
+    pageSize = Math.Clamp(pageSize, 1, 66);
+    var (items, total) = await svc.GetBooksAsync(id, page, pageSize);
+
+    return total > 0
+        ? Results.Ok(Paged(items, total, page, pageSize))
         : Results.NotFound(new ErrorDto($"No books found for translation '{id}'"));
 })
 .WithTags("Catalog")
 .WithName("GetTranslationBooks")
 .WithSummary("List books available in a translation")
 .WithDescription("""
-    Returns every Bible book that has at least one verse imported for the given translation.
-    Books are returned as `{ bookCode, bookName, testament }` objects sorted by book code.
+    Returns every Bible book that has imported verses for the given translation,
+    sorted by book code.
 
-    Use the `bookCode` (e.g. `GEN`, `JHN`) in verse endpoints.
+    | Parameter  | Default | Description        |
+    |------------|---------|--------------------|
+    | `page`     | `1`     | Page number         |
+    | `pageSize` | `66`    | Results per page    |
     """)
-.Produces<List<BookDto>>()
+.Produces<ApiResponse<List<BookDto>>>()
 .Produces<ErrorDto>(StatusCodes.Status404NotFound);
 
 // ════════════════════════════════════════════════════════════════════════════
-// TAG: Verses
+// VERSES
 // ════════════════════════════════════════════════════════════════════════════
 
 app.MapGet("/api/verse", async (
@@ -202,34 +230,34 @@ app.MapGet("/api/verse", async (
 {
     var result = await svc.GetVerseAsync(translation, book, chapter, verse);
     return result is not null
-        ? Results.Ok(ToVerseDto(result))
-        : Results.NotFound(new ErrorDto($"Verse not found: {book} {chapter}:{verse} in '{translation}'"));
+        ? Results.Ok(Single(ToVerseDto(result)))
+        : Results.NotFound(new ErrorDto(
+            $"Verse not found: {book} {chapter}:{verse} in '{translation}'"));
 })
 .WithTags("Verses")
 .WithName("GetVerse")
 .WithSummary("Get a single verse")
 .WithDescription("""
-    Fetches one verse by its precise location.
-
-    | Parameter     | Example     | Description                                     |
-    |---------------|-------------|-------------------------------------------------|
-    | `translation` | `amhNTLB`   | Translation ID (from `/api/translations`)        |
-    | `book`        | `JHN`       | Book code (3-letter) **or** partial book name   |
-    | `chapter`     | `3`         | Chapter number                                   |
-    | `verse`       | `16`        | Verse number                                     |
+    | Parameter     | Example     | Description                                    |
+    |---------------|-------------|------------------------------------------------|
+    | `translation` | `amhNTLB`   | Translation ID (from `/api/translations`)       |
+    | `book`        | `JHN`       | 3-letter book code **or** partial name         |
+    | `chapter`     | `3`         | Chapter number                                  |
+    | `verse`       | `16`        | Verse number                                    |
     """)
-.Produces<VerseDto>()
+.Produces<ApiResponse<VerseDto>>()
 .Produces<ErrorDto>(StatusCodes.Status404NotFound);
 
 app.MapGet("/api/chapter", async (
     string translation, string book, int chapter,
     VerseService svc) =>
 {
-    var verses = await svc.GetChapterAsync(translation, book, chapter);
+    var (verses, total) = await svc.GetChapterAsync(translation, book, chapter);
     if (verses.Count == 0)
-        return Results.NotFound(new ErrorDto($"Chapter not found: {book} {chapter} in '{translation}'"));
+        return Results.NotFound(new ErrorDto(
+            $"Chapter not found: {book} {chapter} in '{translation}'"));
 
-    return Results.Ok(new ChapterDto(
+    var dto = new ChapterDto(
         TranslationId:   translation,
         TranslationName: verses[0].TranslationName,
         Language:        verses[0].Language,
@@ -238,24 +266,23 @@ app.MapGet("/api/chapter", async (
         BookCode:        verses[0].BookCode,
         Chapter:         chapter,
         Testament:       verses[0].Testament,
-        VerseCount:      verses.Count,
-        Verses:          verses.Select(ToVerseDto)
-    ));
+        Verses:          verses.Select(ToVerseDto).ToList()
+    );
+
+    return Results.Ok(new ApiResponse<ChapterDto>(
+        dto, verses.Count, total, 1, verses.Count, 1));
 })
 .WithTags("Verses")
 .WithName("GetChapter")
 .WithSummary("Get all verses in a chapter")
 .WithDescription("""
-    Returns every verse in a chapter, sorted by verse number, wrapped in a
-    chapter-level envelope that includes book and translation metadata.
-
-    | Parameter     | Example     | Description                               |
-    |---------------|-------------|-------------------------------------------|
-    | `translation` | `amhNTLB`   | Translation ID                            |
-    | `book`        | `GEN`       | Book code or partial name (case-insensitive) |
-    | `chapter`     | `1`         | Chapter number                            |
+    | Parameter     | Example     | Description                                |
+    |---------------|-------------|--------------------------------------------|
+    | `translation` | `amhNTLB`   | Translation ID                             |
+    | `book`        | `GEN`       | Book code or partial name (case-insensitive)|
+    | `chapter`     | `1`         | Chapter number                             |
     """)
-.Produces<ChapterDto>()
+.Produces<ApiResponse<ChapterDto>>()
 .Produces<ErrorDto>(StatusCodes.Status404NotFound);
 
 app.MapGet("/api/verse/range", async (
@@ -265,31 +292,30 @@ app.MapGet("/api/verse/range", async (
     if (from > to)
         return Results.BadRequest(new ErrorDto("'from' must be ≤ 'to'"));
 
-    var verses = await svc.GetVerseRangeAsync(translation, book, chapter, from, to);
+    var (verses, total) = await svc.GetVerseRangeAsync(translation, book, chapter, from, to);
     return verses.Count > 0
-        ? Results.Ok(verses.Select(ToVerseDto))
-        : Results.NotFound(new ErrorDto($"No verses found: {book} {chapter}:{from}-{to} in '{translation}'"));
+        ? Results.Ok(Paged(verses.Select(ToVerseDto).ToList(), total, 1, verses.Count))
+        : Results.NotFound(new ErrorDto(
+            $"No verses found: {book} {chapter}:{from}-{to} in '{translation}'"));
 })
 .WithTags("Verses")
 .WithName("GetVerseRange")
 .WithSummary("Get a range of verses (e.g. John 3:16-21)")
 .WithDescription("""
-    Returns a contiguous range of verses within a single chapter, sorted by verse number.
-
-    | Parameter     | Example     | Description                       |
-    |---------------|-------------|-----------------------------------|
-    | `translation` | `amhNTLB`   | Translation ID                    |
-    | `book`        | `JHN`       | Book code or partial name         |
-    | `chapter`     | `3`         | Chapter number                    |
-    | `from`        | `16`        | First verse number (inclusive)    |
-    | `to`          | `21`        | Last verse number (inclusive)     |
+    | Parameter     | Example   | Description                    |
+    |---------------|-----------|--------------------------------|
+    | `translation` | `amhNTLB` | Translation ID                 |
+    | `book`        | `JHN`     | Book code or partial name      |
+    | `chapter`     | `3`       | Chapter number                 |
+    | `from`        | `16`      | First verse number (inclusive) |
+    | `to`          | `21`      | Last verse number (inclusive)  |
     """)
-.Produces<List<VerseDto>>()
+.Produces<ApiResponse<List<VerseDto>>>()
 .Produces<ErrorDto>(StatusCodes.Status400BadRequest)
 .Produces<ErrorDto>(StatusCodes.Status404NotFound);
 
 // ════════════════════════════════════════════════════════════════════════════
-// TAG: Search
+// SEARCH
 // ════════════════════════════════════════════════════════════════════════════
 
 app.MapGet("/api/search", async (
@@ -311,42 +337,26 @@ app.MapGet("/api/search", async (
     page     = Math.Max(1, page);
     pageSize = Math.Clamp(pageSize, 1, 100);
 
-    var (results, total) = await svc.SearchAsync(translation, country, q, page, pageSize);
+    var (items, total) = await svc.SearchAsync(translation, country, q, page, pageSize);
 
-    return Results.Ok(new SearchResultDto(
-        Query:       q,
-        Translation: translation,
-        Country:     country,
-        Total:       total,
-        Page:        page,
-        PageSize:    pageSize,
-        TotalPages:  (int)Math.Ceiling((double)total / pageSize),
-        Results:     results.Select(ToVerseDto)
-    ));
+    return Results.Ok(Paged(items.Select(ToVerseDto).ToList(), total, page, pageSize));
 })
 .WithTags("Search")
 .WithName("SearchVerses")
 .WithSummary("Full-text verse search")
 .WithDescription("""
-    Case-insensitive search across verse text. Supports **Unicode / Ethiopic / Arabic** scripts.
+    Case-insensitive search. Supports **Unicode / Ethiopic / Arabic** scripts.
+    Scope to one translation **or** all translations in a country.
 
-    Exactly **one** of `translation` or `country` must be provided:
-
-    | Scope        | Parameter     | Example          | Searches…                          |
-    |--------------|---------------|------------------|------------------------------------|
-    | Single       | `translation` | `amhNTLB`        | Only that translation              |
-    | Country-wide | `country`     | `Ethiopia`       | All translations in that country   |
-
-    | Pagination   | Parameter  | Default | Max |
-    |--------------|------------|---------|-----|
-    |              | `page`     | `1`     | —   |
-    |              | `pageSize` | `20`    | `100` |
-
-    **Examples**
-    - `?translation=amhNTLB&q=ፍቅር` — search "love" in Amharic NT
-    - `?country=Nigeria&q=grace&pageSize=50` — search "grace" across all Nigeria translations
+    | Parameter     | Example       | Description                              |
+    |---------------|---------------|------------------------------------------|
+    | `q`           | `ፍቅር`         | Search term (required)                   |
+    | `translation` | `amhNTLB`     | Scope: search this translation only      |
+    | `country`     | `Ethiopia`    | Scope: search all translations in country|
+    | `page`        | `1`           | Page number                              |
+    | `pageSize`    | `20`          | Results per page (max 100)               |
     """)
-.Produces<SearchResultDto>()
+.Produces<ApiResponse<List<VerseDto>>>()
 .Produces<ErrorDto>(StatusCodes.Status400BadRequest);
 
 app.Run();
