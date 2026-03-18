@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+dist/
+.pytest_cache/
+
+# .NET
+BibleApi/bin/
+BibleApi/obj/
+*.user
+.vs/
+*.suo
+*.swp
+
+# Data (USFM source files and generated JSON output can be large)
+data/
+*.usfm
+*.SFM
+output_*.json
+bible_*.json
+
+# Environment / secrets
+.env
+*.env.local
+
+# macOS
+.DS_Store
