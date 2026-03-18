@@ -97,7 +97,7 @@ def parse_usfm(filepath: str) -> list[dict]:
                     "book_code": book_code,
                     "book_name": BOOK_NAMES.get(book_code, book_code),
                     "chapter": int(chapter),
-                    "verse": int(current_verse_num),
+                    "verse": int(re.sub(r"[^0-9].*", "", current_verse_num)),
                     "text": text,
                     "testament": "OT" if book_code in OT_BOOKS else "NT",
                 })

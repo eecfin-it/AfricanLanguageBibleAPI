@@ -56,7 +56,8 @@ public record TranslationDto(
     int          TotalVerses,
     List<string> Books,
     bool         HasOT,
-    bool         HasNT
+    bool         HasNT,
+    string       Scope       // "Full Bible", "New Testament Only", "Old Testament Only"
 );
 
 /// <summary>A country that has at least one imported Bible translation.</summary>
@@ -71,6 +72,43 @@ public record CountryDto(
 public record BookDto(
     string BookCode,
     string BookName,
+    string Testament
+);
+
+/// <summary>A language with its available Bible translations in a country.</summary>
+public record LanguageDto(
+    string                     Language,
+    string                     LanguageNative,
+    string                     Country,
+    string                     CountryCode,
+    int                        TranslationCount,
+    List<LanguageTranslationDto> Translations
+);
+
+/// <summary>A translation summary nested inside a LanguageDto.</summary>
+public record LanguageTranslationDto(
+    string TranslationId,
+    string Name,
+    string Scope        // "Full Bible", "New Testament Only", "Old Testament Only"
+);
+
+/// <summary>
+/// One translation's passage — verses combined into a single readable text block.
+/// Each verse is prefixed with its number: "1text 2text 3text…"
+/// </summary>
+public record BiblePassageDto(
+    string TranslationId,
+    string TranslationName,
+    string Language,
+    string LanguageNative,
+    string Country,
+    string CountryCode,
+    string Book,
+    string BookCode,
+    int    Chapter,
+    int    FromVerse,
+    int    ToVerse,
+    string Text,        // combined: "1… 2… 3…"
     string Testament
 );
 

@@ -48,10 +48,11 @@ public class TranslationService(IMongoCollection<Translation> collection)
     }
 
     /// <summary>
-    /// Returns translations filtered by optional country / language, with pagination.
+    /// Returns translations filtered by optional country / language / testament scope, with pagination.
+    /// testament: "full bible" | "new testament" | "old testament"
     /// </summary>
     public async Task<(List<Translation> Items, long Total)> GetTranslationsAsync(
-        string? country, string? language, int page, int pageSize)
+        string? country, string? language, string? testament, int page, int pageSize)
     {
         var filter = Builders<Translation>.Filter.Empty;
 
@@ -62,6 +63,24 @@ public class TranslationService(IMongoCollection<Translation> collection)
         if (!string.IsNullOrWhiteSpace(language))
             filter &= Builders<Translation>.Filter.Regex(
                 t => t.Language, new BsonRegularExpression(language, "i"));
+
+        if (!string.IsNullOrWhiteSpace(testament))
+        {
+            var scope = testament.Trim().ToLowerInvariant();
+            filter &= scope switch
+            {
+                "full bible" or "full" or "both"
+                    => Builders<Translation>.Filter.Eq(t => t.HasOT, true)
+                     & Builders<Translation>.Filter.Eq(t => t.HasNT, true),
+                "new testament" or "nt"
+                    => Builders<Translation>.Filter.Eq(t => t.HasOT, false)
+                     & Builders<Translation>.Filter.Eq(t => t.HasNT, true),
+                "old testament" or "ot"
+                    => Builders<Translation>.Filter.Eq(t => t.HasOT, true)
+                     & Builders<Translation>.Filter.Eq(t => t.HasNT, false),
+                _ => Builders<Translation>.Filter.Empty,
+            };
+        }
 
         var total = await collection.CountDocumentsAsync(filter);
         var items = await collection
@@ -79,4 +98,62 @@ public class TranslationService(IMongoCollection<Translation> collection)
         await collection
             .Find(t => t.TranslationId == translationId)
             .FirstOrDefaultAsync();
+
+    /// <summary>
+    /// Returns languages grouped with their translations, optionally filtered by country.
+    /// </summary>
+    public async Task<(List<LanguageDto> Items, long Total)> GetLanguagesAsync(
+        string? country, int page, int pageSize)
+    {
+        var filter = Builders<Translation>.Filter.Empty;
+        if (!string.IsNullOrWhiteSpace(country))
+            filter &= Builders<Translation>.Filter.Regex(
+                t => t.Country, new BsonRegularExpression(country, "i"));
+
+        var translations = await collection
+            .Find(filter)
+            .SortBy(t => t.Country)
+            .ThenBy(t => t.Language)
+            .ToListAsync();
+
+        // Group by country + language
+        var grouped = translations
+            .GroupBy(t => (t.Country, t.Language))
+            .Select(g =>
+            {
+                var first = g.First();
+                var scope = (first.HasOT, first.HasNT) switch
+                {
+                    (true,  true)  => "Full Bible",
+                    (false, true)  => "New Testament Only",
+                    (true,  false) => "Old Testament Only",
+                    _              => "Unknown",
+                };
+                return new LanguageDto(
+                    Language:         first.Language,
+                    LanguageNative:   first.LanguageNative,
+                    Country:          first.Country,
+                    CountryCode:      first.CountryCode,
+                    TranslationCount: g.Count(),
+                    Translations:     g.Select(t => new LanguageTranslationDto(
+                        TranslationId: t.TranslationId,
+                        Name:          t.Name,
+                        Scope: (t.HasOT, t.HasNT) switch
+                        {
+                            (true,  true)  => "Full Bible",
+                            (false, true)  => "New Testament Only",
+                            (true,  false) => "Old Testament Only",
+                            _              => "Unknown",
+                        }
+                    )).ToList()
+                );
+            })
+            .OrderBy(l => l.Country)
+            .ThenBy(l => l.Language)
+            .ToList();
+
+        long total = grouped.Count;
+        var items = grouped.Skip((page - 1) * pageSize).Take(pageSize).ToList();
+        return (items, total);
+    }
 }

@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "dgSpecHash": "4g7+Aabik3g=",
+  "success": true,
+  "projectFilePath": "/Users/mitiku.geleta/Documents/Projects/Personal /BibleAPI/BibleApi/BibleApi.csproj",
+  "expectedPackageFiles": [
+    "/Users/mitiku.geleta/.nuget/packages/dnsclient/1.6.1/dnsclient.1.6.1.nupkg.sha512",
+    "/Users/mitiku.geleta/.nuget/packages/microsoft.extensions.apidescription.server/6.0.5/microsoft.extensions.apidescription.server.6.0.5.nupkg.sha512",
+    "/Users/mitiku.geleta/.nuget/packages/microsoft.openapi/1.6.22/microsoft.openapi.1.6.22.nupkg.sha512",
+    "/Users/mitiku.geleta/.nuget/packages/mongodb.bson/3.7.0/mongodb.bson.3.7.0.nupkg.sha512",
+    "/Users/mitiku.geleta/.nuget/packages/mongodb.driver/3.7.0/mongodb.driver.3.7.0.nupkg.sha512",
+    "/Users/mitiku.geleta/.nuget/packages/sharpcompress/0.30.1/sharpcompress.0.30.1.nupkg.sha512",
+    "/Users/mitiku.geleta/.nuget/packages/snappier/1.0.0/snappier.1.0.0.nupkg.sha512",
+    "/Users/mitiku.geleta/.nuget/packages/swashbuckle.aspnetcore/7.3.2/swashbuckle.aspnetcore.7.3.2.nupkg.sha512",
+    "/Users/mitiku.geleta/.nuget/packages/swashbuckle.aspnetcore.annotations/7.3.2/swashbuckle.aspnetcore.annotations.7.3.2.nupkg.sha512",
+    "/Users/mitiku.geleta/.nuget/packages/swashbuckle.aspnetcore.swagger/7.3.2/swashbuckle.aspnetcore.swagger.7.3.2.nupkg.sha512",
+    "/Users/mitiku.geleta/.nuget/packages/swashbuckle.aspnetcore.swaggergen/7.3.2/swashbuckle.aspnetcore.swaggergen.7.3.2.nupkg.sha512",
+    "/Users/mitiku.geleta/.nuget/packages/swashbuckle.aspnetcore.swaggerui/7.3.2/swashbuckle.aspnetcore.swaggerui.7.3.2.nupkg.sha512",
+    "/Users/mitiku.geleta/.nuget/packages/zstdsharp.port/0.7.3/zstdsharp.port.0.7.3.nupkg.sha512"
+  ],
+  "logs": []
+}

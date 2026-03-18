@@ -1,0 +1,1264 @@
+/Users/mitiku.geleta/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Fetching eBible.org catalog…
+  Found 1544 total translations in catalog
+  317 African translations
+  213 freely redistributable (out of 317 African)
+
+[1/213] nkn  |  Nkangala  |  Angola
+  Skipped (already imported)
+
+[2/213] bba  |  Baatonum  |  Benin
+  Skipped (already imported)
+
+[3/213] tbzsim  |  Ditammari  |  Benin
+  Skipped (already imported)
+
+[4/213] fue  |  Fulfulde, Borgu  |  Benin
+  Parsing 21 file(s)…
+  Parsed 4669 verses
+  Validation: 2 issues found / 21 books
+  Imported — upserted: 4669, modified: 0
+
+[5/213] fuhbkf  |  Fulfulde, Western Niger  |  Benin
+  Parsing 27 file(s)…
+  Parsed 7949 verses
+  Validation: 16 issues found / 27 books
+  Imported — upserted: 7949, modified: 0
+
+[6/213] dop  |  Lukpa  |  Benin
+  Parsing 68 file(s)…
+  Parsed 23692 verses
+  Validation: 269 issues found / 66 books
+  Imported — upserted: 23692, modified: 0
+
+[7/213] soy  |  Miyobe  |  Benin
+  Parsing 27 file(s)…
+  Parsed 7946 verses
+  Validation: 19 issues found / 27 books
+  Imported — upserted: 7946, modified: 0
+
+[8/213] mkl  |  Mokole  |  Benin
+  Parsing 27 file(s)…
+  Parsed 7904 verses
+  Validation: 64 issues found / 27 books
+  Imported — upserted: 7904, modified: 0
+
+[9/213] nhr  |  Naro  |  Botswana
+  Parsing 28 file(s)…
+  Parsed 7927 verses
+  Validation: 44 issues found / 27 books
+  Imported — upserted: 7927, modified: 0
+
+[10/213] tsn  |  Setswana  |  Botswana
+  Parsing 27 file(s)…
+  Parsed 7586 verses
+  Validation: 344 issues found / 27 books
+  Imported — upserted: 7586, modified: 0
+
+[11/213] boxNT  |  Buamu  |  Burkina Faso
+  Parsing 27 file(s)…
+  Parsed 7912 verses
+  Validation: 43 issues found / 27 books
+  Imported — upserted: 7912, modified: 0
+
+[12/213] cmeNT  |  Cerma  |  Burkina Faso
+  Parsing 27 file(s)…
+  Parsed 7920 verses
+  Validation: 51 issues found / 27 books
+  Imported — upserted: 7920, modified: 0
+
+[13/213] gux  |  Gourmanchéma  |  Burkina Faso
+  Parsing 27 file(s)…
+  Parsed 7955 verses
+  Validation: 10 issues found / 27 books
+  Imported — upserted: 7955, modified: 0
+
+[14/213] guxg  |  Gourmanchéma  |  Burkina Faso
+  Parsing 27 file(s)…
+  Parsed 7944 verses
+  Validation: 23 issues found / 27 books
+  Imported — upserted: 7944, modified: 0
+
+[15/213] bssNT  |  Akoose  |  Cameroon
+  Parsing 27 file(s)…
+  Parsed 7931 verses
+  Validation: 36 issues found / 27 books
+  Imported — upserted: 7931, modified: 0
+
+[16/213] cug  |  Cung  |  Cameroon
+  Parsing 27 file(s)…
+  Parsed 7950 verses
+  Validation: 15 issues found / 27 books
+  Imported — upserted: 7950, modified: 0
+
+[17/213] anvNT  |  Denya  |  Cameroon
+  Parsing 27 file(s)…
+  Parsed 7944 verses
+  Validation: 20 issues found / 27 books
+  Imported — upserted: 7944, modified: 0
+
+[18/213] xed  |  Hdi  |  Cameroon
+  Parsing 27 file(s)…
+  Parsed 7949 verses
+  Validation: 15 issues found / 27 books
+  Imported — upserted: 7949, modified: 0
+
+[19/213] kenNT  |  Kenyang  |  Cameroon
+  Parsing 27 file(s)…
+  Parsed 7948 verses
+  Validation: 17 issues found / 27 books
+  Imported — upserted: 7948, modified: 0
+
+[20/213] mcp  |  Makaa  |  Cameroon
+  Parsing 27 file(s)…
+  Parsed 7956 verses
+  Validation: 7 issues found / 27 books
+  Imported — upserted: 7956, modified: 0
+
+[21/213] mqbNT  |  Mbuko  |  Cameroon
+  Parsing 27 file(s)…
+  Parsed 7923 verses
+  Validation: 40 issues found / 27 books
+  Imported — upserted: 7923, modified: 0
+
+[22/213] meq  |  Merey  |  Cameroon
+  Parsing 27 file(s)…
+  Parsed 7949 verses
+  Validation: 16 issues found / 27 books
+  Imported — upserted: 7949, modified: 0
+
+[23/213] muy  |  Muyang  |  Cameroon
+  Parsing 27 file(s)…
+  Parsed 7937 verses
+  Validation: 30 issues found / 27 books
+  Imported — upserted: 7937, modified: 0
+
+[24/213] ncr  |  Ncane  |  Cameroon
+  Parsing 27 file(s)…
+  Parsed 7950 verses
+  Validation: 15 issues found / 27 books
+  Imported — upserted: 7950, modified: 0
+
+[25/213] nhuNT  |  Noone  |  Cameroon
+  Parsing 27 file(s)…
+  Parsed 7950 verses
+  Validation: 15 issues found / 27 books
+  Imported — upserted: 7950, modified: 0
+
+[26/213] asj  |  Sari  |  Cameroon
+  Parsing 27 file(s)…
+  Parsed 7950 verses
+  Validation: 15 issues found / 27 books
+  Imported — upserted: 7950, modified: 0
+
+[27/213] bjvNT  |  Bedjond  |  Chad
+  Parsing 27 file(s)…
+  Parsed 7954 verses
+  Validation: 7 issues found / 27 books
+  Imported — upserted: 7954, modified: 0
+
+[28/213] daaNT  |  Dangaléat  |  Chad
+  Parsing 27 file(s)…
+  Parsed 7912 verses
+  Validation: 58 issues found / 27 books
+  Imported — upserted: 7912, modified: 0
+
+[29/213] kyq  |  Kenga  |  Chad
+  Parsing 27 file(s)…
+  Parsed 7936 verses
+  Validation: 31 issues found / 27 books
+  Imported — upserted: 7936, modified: 0
+
+[30/213] bkw  |  Bekwel  |  Congo
+  Parsing 27 file(s)…
+  Parsed 7950 verses
+  Validation: 15 issues found / 27 books
+  Imported — upserted: 7950, modified: 0
+
+[31/213] mkw  |  Kituba  |  Congo
+  Parsing 66 file(s)…
+  Parsed 31165 verses
+  Validation: 19 issues found / 66 books
+  Imported — upserted: 31165, modified: 0
+
+[32/213] tyx  |  Teke-Tyee  |  Congo
+  Parsing 27 file(s)…
+  Parsed 7957 verses
+  Validation: 4 issues found / 27 books
+  Imported — upserted: 7957, modified: 0
+
+[33/213] iyx  |  Yaka  |  Congo
+  Parsing 27 file(s)…
+  Parsed 7947 verses
+  Validation: 16 issues found / 27 books
+  Imported — upserted: 7947, modified: 0
+
+[34/213] kyf  |  Kouya  |  Côte d'Ivoire
+  Parsing 27 file(s)…
+  Parsed 7880 verses
+  Validation: 67 issues found / 27 books
+  Imported — upserted: 7880, modified: 0
+
+[35/213] yreNT  |  Yaouré  |  Côte d'Ivoire
+  Parsing 27 file(s)…
+  Parsed 7955 verses
+  Validation: 9 issues found / 27 books
+  Imported — upserted: 7955, modified: 0
+
+[36/213] hav  |  Havu  |  Democratic Republic of the Congo
+  Parsing 2 file(s)…
+  Parsed 2155 verses
+  Validation: 5 issues found / 2 books
+  Imported — upserted: 2155, modified: 0
+
+[37/213] yom  |  Kiyombi  |  Democratic Republic of the Congo
+  Parsing 28 file(s)…
+  Parsed 10415 verses
+  Validation: 9 issues found / 28 books
+  Imported — upserted: 10415, modified: 0
+
+[38/213] lin  |  Lingála  |  Democratic Republic of the Congo
+  Parsing 66 file(s)…
+  Parsed 31169 verses
+  Validation: 13 issues found / 66 books
+  Imported — upserted: 31169, modified: 0
+
+[39/213] shr  |  Shi  |  Democratic Republic of the Congo
+  Parsing 73 file(s)…
+  Parsed 35453 verses
+  Validation: 17 issues found / 73 books
+  Imported — upserted: 35452, modified: 1
+
+[40/213] tap  |  Taabwa  |  Democratic Republic of the Congo
+  Parsing 12 file(s)…
+  Parsed 5061 verses
+  Validation: 21 issues found / 12 books
+  Imported — upserted: 5061, modified: 0
+
+[41/213] yaf  |  Yaka  |  Democratic Republic of the Congo
+  Parsing 22 file(s)…
+  Parsed 7106 verses
+  Validation: 1 issues found / 22 books
+  Imported — upserted: 7106, modified: 0
+
+[42/213] yns  |  Yansi  |  Democratic Republic of the Congo
+  Parsing 27 file(s)…
+  Parsed 7958 verses
+  Validation: 3 issues found / 27 books
+  Imported — upserted: 7958, modified: 0
+
+[43/213] arbnav  |  Arabic, Standard  |  Egypt
+  Parsing 66 file(s)…
+  Parsed 31103 verses
+  Validation: 4 issues found / 66 books
+  Imported — upserted: 31103, modified: 0
+
+[44/213] copbhc  |  Coptic  |  Egypt
+  Parsing 27 file(s)…
+  Parsed 7956 verses
+  Validation: 5 issues found / 27 books
+  Imported — upserted: 7956, modified: 0
+
+[45/213] copcnt  |  Coptic  |  Egypt
+  Parsing 27 file(s)…
+  Parsed 7957 verses
+  Validation: 2 issues found / 27 books
+  Imported — upserted: 7957, modified: 0
+
+[46/213] copshc  |  Coptic  |  Egypt
+  Parsing 27 file(s)…
+  Parsed 7945 verses
+  Validation: 7 issues found / 27 books
+  Imported — upserted: 7945, modified: 0
+
+[47/213] alw  |  Alaba-K'abeena  |  Ethiopia
+  Parsing 27 file(s)…
+  Parsed 7917 verses
+  Validation: 52 issues found / 27 books
+  Imported — upserted: 7917, modified: 0
+
+[48/213] amh  |  Amharic  |  Ethiopia
+  Parsing 27 file(s)…
+  Parsed 7369 verses
+  Validation: 256 issues found / 27 books
+  Imported — upserted: 7369, modified: 0
+
+[49/213] bswl  |  Baiso  |  Ethiopia
+  Parsing 16 file(s)…
+  Parsed 6626 verses
+  Validation: 11 issues found / 16 books
+  Imported — upserted: 6626, modified: 0
+
+[50/213] bswe  |  Baiso  |  Ethiopia
+  Parsing 27 file(s)…
+  Parsed 7950 verses
+  Validation: 14 issues found / 27 books
+  Imported — upserted: 7950, modified: 0
+
+[51/213] bwo  |  Borna  |  Ethiopia
+  Parsing 27 file(s)…
+  Parsed 7948 verses
+  Validation: 16 issues found / 27 books
+  Imported — upserted: 7948, modified: 0
+
+[52/213] dwrENT  |  Dawro  |  Ethiopia
+  Parsing 66 file(s)…
+  Parsed 30814 verses
+  Validation: 301 issues found / 66 books
+  Imported — upserted: 30814, modified: 0
+
+[53/213] dwrNT  |  Dawro  |  Ethiopia
+  Parsing 27 file(s)…
+  Parsed 7804 verses
+  Validation: 166 issues found / 27 books
+  Imported — upserted: 7804, modified: 0
+
+[54/213] dwrl  |  Dawro  |  Ethiopia
+  Parsing 66 file(s)…
+  Parsed 30814 verses
+  Validation: 301 issues found / 66 books
+  Imported — upserted: 30814, modified: 0
+
+[55/213] gmve  |  Gamo  |  Ethiopia
+  Parsing 66 file(s)…
+  Parsed 30906 verses
+  Validation: 201 issues found / 66 books
+  Imported — upserted: 30906, modified: 0
+
+[56/213] gmvl  |  Gamo  |  Ethiopia
+  Parsing 66 file(s)…
+  Parsed 30906 verses
+  Validation: 201 issues found / 66 books
+  Imported — upserted: 30906, modified: 0
+
+[57/213] gmvRNT  |  Gamo  |  Ethiopia
+  Parsing 27 file(s)…
+  Parsed 7841 verses
+  Validation: 115 issues found / 27 books
+  Imported — upserted: 7841, modified: 0
+
+[58/213] gmvggm  |  Gamotso  |  Ethiopia
+  Parsing 27 file(s)…
+  Parsed 7816 verses
+  Validation: 117 issues found / 27 books
+  Imported — upserted: 7816, modified: 0
+
+[59/213] gyl  |  Gayil  |  Ethiopia
+  Parsing 27 file(s)…
+  Parsed 7953 verses
+  Validation: 10 issues found / 27 books
+  Imported — upserted: 7953, modified: 0
+
+[60/213] gofl  |  Gofa  |  Ethiopia
+  Parsing 66 file(s)…
+  Parsed 30977 verses
+  Validation: 96 issues found / 66 books
+  Imported — upserted: 30977, modified: 0
+
+[61/213] gofwftw  |  Gofa  |  Ethiopia
+  Parsing 27 file(s)…
+  Parsed 7931 verses
+  Validation: 36 issues found / 27 books
+  Imported — upserted: 7931, modified: 0
+
+[62/213] gofENT  |  Gofa  |  Ethiopia
+  Parsing 27 file(s)…
+  Parsed 7931 verses
+  Validation: 36 issues found / 27 books
+  Imported — upserted: 7931, modified: 0
+
+[63/213] gofRNT  |  Gofa  |  Ethiopia
+  Parsing 27 file(s)…
+  Parsed 7931 verses
+  Validation: 36 issues found / 27 books
+  Imported — upserted: 7931, modified: 0
+
+[64/213] gofe  |  Goofa  |  Ethiopia
+  Parsing 66 file(s)…
+  Parsed 30977 verses
+  Validation: 96 issues found / 66 books
+  Imported — upserted: 30977, modified: 0
+
+[65/213] gax  |  gujii  |  Ethiopia
+  Parsing 66 file(s)…
+  Parsed 31068 verses
+  Validation: 49 issues found / 66 books
+  Imported — upserted: 31068, modified: 0
+
+[66/213] amf  |  Hamer-Banna  |  Ethiopia
+  Parsing 27 file(s)…
+  Parsed 7839 verses
+  Validation: 133 issues found / 27 books
+  Imported — upserted: 7839, modified: 0
+
+[67/213] mdyeth  |  Male  |  Ethiopia
+  Parsing 66 file(s)…
+  Parsed 30506 verses
+  Validation: 260 issues found / 66 books
+  Imported — upserted: 30506, modified: 0
+
+[68/213] mdybse  |  Male  |  Ethiopia
+  Parsing 27 file(s)…
+  Parsed 7943 verses
+  Validation: 20 issues found / 27 books
+  Imported — upserted: 7943, modified: 0
+
+[69/213] mfxl  |  Melo  |  Ethiopia
+  Parsing 27 file(s)…
+  Parsed 7938 verses
+  Validation: 29 issues found / 27 books
+  Imported — upserted: 7938, modified: 0
+
+[70/213] mfxe  |  Melo  |  Ethiopia
+  Parsing 27 file(s)…
+  Parsed 7938 verses
+  Validation: 29 issues found / 27 books
+  Imported — upserted: 7938, modified: 0
+
+[71/213] gaz  |  Oromo, West Central  |  Ethiopia
+  Parsing 66 file(s)…
+  Parsed 31102 verses
+  Validation: 3 issues found / 66 books
+  Imported — upserted: 31102, modified: 0
+
+[72/213] gaze  |  Oromo, West Central  |  Ethiopia
+  Parsing 66 file(s)…
+  Parsed 31102 verses
+  Validation: 3 issues found / 66 books
+  Imported — upserted: 31102, modified: 0
+
+[73/213] oydl  |  Oyda  |  Ethiopia
+  Parsing 27 file(s)…
+  Parsed 7931 verses
+  Validation: 37 issues found / 27 books
+  Imported — upserted: 7931, modified: 0
+
+[74/213] oyde  |  Oyda  |  Ethiopia
+  Parsing 27 file(s)…
+  Parsed 7931 verses
+  Validation: 37 issues found / 27 books
+  Imported — upserted: 7931, modified: 0
+
+[75/213] wal  |  Wolaytta  |  Ethiopia
+  Parsing 58 file(s)…
+  Parsed 26944 verses
+  Validation: 356 issues found / 58 books
+  Imported — upserted: 26944, modified: 0
+
+[76/213] jnje  |  Yemsa  |  Ethiopia
+  Parsing 27 file(s)…
+  Parsed 7924 verses
+  Validation: 42 issues found / 27 books
+  Imported — upserted: 7924, modified: 0
+
+[77/213] jnjl  |  Yemsa  |  Ethiopia
+  Parsing 27 file(s)…
+  Parsed 7924 verses
+  Validation: 42 issues found / 27 books
+  Imported — upserted: 7924, modified: 0
+
+[78/213] puu  |  Yipunu  |  Gabon
+  Parsing 3 file(s)…
+  Parsed 2263 verses
+  Validation: 4 issues found / 3 books
+  Imported — upserted: 2263, modified: 0
+
+[79/213] ncuNT  |  Chumburung  |  Ghana
+  Parsing 27 file(s)…
+  Parsed 7688 verses
+  Validation: 254 issues found / 27 books
+  Imported — upserted: 7687, modified: 1
+
+[80/213] ewe  |  eʋegbe  |  Ghana
+  Parsing 66 file(s)…
+  Parsed 31103 verses
+  Validation: 1 issues found / 66 books
+  Imported — upserted: 31103, modified: 0
+
+[81/213] xon  |  Konkomba  |  Ghana
+  Parsing 27 file(s)…
+  Parsed 7904 verses
+  Validation: 60 issues found / 27 books
+  Imported — upserted: 7904, modified: 0
+
+[82/213] nkoNT  |  Nkonya  |  Ghana
+  Parsing 27 file(s)…
+  Parsed 7878 verses
+  Validation: 95 issues found / 27 books
+  Imported — upserted: 7878, modified: 0
+
+[83/213] twi  |  Twi  |  Ghana
+  Parsing 66 file(s)…
+  Parsed 31100 verses
+  Validation: 6 issues found / 66 books
+  Imported — upserted: 31100, modified: 0
+
+[84/213] twiasante  |  Twi  |  Ghana
+  Parsing 66 file(s)…
+  Parsed 31100 verses
+  Validation: 6 issues found / 66 books
+  Imported — upserted: 31100, modified: 0
+
+[85/213] bsp  |  Baga Sitemu  |  Guinea
+  Parsing 15 file(s)…
+  Parsed 10715 verses
+  Validation: 19 issues found / 15 books
+  Imported — upserted: 10715, modified: 0
+
+[86/213] fuf  |  Pular  |  Guinea
+  Parsing 27 file(s)…
+  Parsed 7943 verses
+  Validation: 21 issues found / 27 books
+  Imported — upserted: 7943, modified: 0
+
+[87/213] msc  |  Sankaran Maninka  |  Guinea
+  Parsing 20 file(s)…
+  Parsed 8522 verses
+  Validation: 59 issues found / 20 books
+  Imported — upserted: 8522, modified: 0
+
+[88/213] sus  |  Susu  |  Guinea
+  Parsing 66 file(s)…
+  Parsed 31153 verses
+  Validation: 35 issues found / 66 books
+  Imported — upserted: 31153, modified: 0
+
+[89/213] susa  |  Susu  |  Guinea
+  Parsing 66 file(s)…
+  Parsed 31153 verses
+  Validation: 35 issues found / 66 books
+  Imported — upserted: 31153, modified: 0
+
+[90/213] tod  |  Toma  |  Guinea
+  Parsing 66 file(s)…
+  Parsed 31170 verses
+  Validation: 11 issues found / 66 books
+  Imported — upserted: 31170, modified: 0
+
+[91/213] yal  |  Yalunka  |  Guinea
+  Parsing 66 file(s)…
+  Parsed 31168 verses
+  Validation: 14 issues found / 66 books
+  Imported — upserted: 31168, modified: 0
+
+[92/213] luo  |  Dholuo  |  Kenya
+  Parsing 66 file(s)…
+  Parsed 31103 verses
+  Validation: 1 issues found / 66 books
+  Imported — upserted: 31103, modified: 0
+
+[93/213] kik  |  Gikuyu  |  Kenya
+  Parsing 66 file(s)…
+  Parsed 31101 verses
+  Validation: 2 issues found / 66 books
+  Imported — upserted: 31101, modified: 0
+
+[94/213] spyNT  |  Sabaot  |  Kenya
+  Parsing 27 file(s)…
+  Parsed 7844 verses
+  Validation: 125 issues found / 27 books
+  Imported — upserted: 7844, modified: 0
+
+[95/213] sxbNT  |  Suba  |  Kenya
+  Parsing 27 file(s)…
+  Parsed 7942 verses
+  Validation: 31 issues found / 27 books
+  Imported — upserted: 7942, modified: 0
+
+[96/213] swhonen  |  Swahili  |  Kenya
+  Parsing 66 file(s)…
+  Parsed 31103 verses
+  Validation: 1 issues found / 66 books
+  Imported — upserted: 31103, modified: 0
+
+[97/213] tdx  |  Malagasy, Tandroy-Mahafaly  |  Madagascar
+  Parsing 66 file(s)…
+  Parsed 31075 verses
+  Validation: 31 issues found / 66 books
+  Imported — upserted: 31075, modified: 0
+
+[98/213] nya  |  Chichewa  |  Malawi
+  Parsing 66 file(s)…
+  Parsed 31104 verses
+  Validation: 2 issues found / 66 books
+  Imported — upserted: 31104, modified: 0
+
+[99/213] yao  |  Chiyawo  |  Malawi
+  Parsing 27 file(s)…
+  Parsed 7959 verses
+  Validation: 2 issues found / 27 books
+  Imported — upserted: 7959, modified: 0
+
+[100/213] ffm  |  Fulfulde, Maasina  |  Mali
+  Parsing 27 file(s)…
+  Parsed 7937 verses
+  Validation: 31 issues found / 27 books
+  Imported — upserted: 7937, modified: 0
+
+[101/213] myk  |  Sénoufo, Mamara  |  Mali
+  Parsing 29 file(s)…
+  Parsed 8091 verses
+  Validation: 3 issues found / 29 books
+  Imported — upserted: 8091, modified: 0
+
+[102/213] spp  |  Sénoufo, Supyire  |  Mali
+  Parsing 29 file(s)…
+  Parsed 9494 verses
+  Validation: 81 issues found / 29 books
+  Imported — upserted: 9494, modified: 0
+
+[103/213] mey  |  Hassaniyya  |  Mauritania
+  Parsing 1 file(s)…
+  Parsed 693 verses
+  Validation: 1 issues found / 1 books
+  Imported — upserted: 693, modified: 0
+
+[104/213] rifa  |  Tarifit  |  Morocco
+  Parsing 66 file(s)…
+  Parsed 31171 verses
+  Validation: 8 issues found / 66 books
+  Imported — upserted: 31171, modified: 0
+
+[105/213] rifl  |  Tarifit  |  Morocco
+  Parsing 66 file(s)…
+  Parsed 31171 verses
+  Validation: 8 issues found / 66 books
+  Imported — upserted: 31171, modified: 0
+
+[106/213] rift  |  Tarifit  |  Morocco
+  Parsing 66 file(s)…
+  Parsed 31171 verses
+  Validation: 8 issues found / 66 books
+  Imported — upserted: 31171, modified: 0
+
+[107/213] eko  |  Kote  |  Mozambique
+  Parsing 10 file(s)…
+  Parsed 6350 verses
+  Validation: 7 issues found / 9 books
+  Imported — upserted: 6350, modified: 0
+
+[108/213] mgh  |  Makhuwa-Meetto  |  Mozambique
+  Parsing 4 file(s)…
+  Parsed 2367 verses
+  Imported — upserted: 2367, modified: 0
+
+[109/213] mgh2016  |  Makhuwa-Meetto  |  Mozambique
+  Parsing 27 file(s)…
+  Parsed 7957 verses
+  Validation: 5 issues found / 27 books
+  Imported — upserted: 7957, modified: 0
+
+[110/213] kde  |  Makonde  |  Mozambique
+  Parsing 28 file(s)…
+  Parsed 9470 verses
+  Validation: 29 issues found / 28 books
+  Imported — upserted: 9470, modified: 0
+
+[111/213] wmw  |  Mwani  |  Mozambique
+  Parsing 27 file(s)…
+  Parsed 7946 verses
+  Validation: 20 issues found / 27 books
+  Imported — upserted: 7946, modified: 0
+
+[112/213] seh  |  Sena  |  Mozambique
+  Parsing 5 file(s)…
+  Parsed 1962 verses
+  Validation: 1 issues found / 5 books
+  Imported — upserted: 1962, modified: 0
+
+[113/213] tke  |  Takwane  |  Mozambique
+  Parsing 1 file(s)…
+  Parsed 1150 verses
+  Validation: 2 issues found / 1 books
+  Imported — upserted: 1150, modified: 0
+
+[114/213] sbs  |  Kuhane  |  Namibia
+  Parsing 27 file(s)…
+  Parsed 7929 verses
+  Validation: 30 issues found / 27 books
+  Imported — upserted: 7929, modified: 0
+
+[115/213] mgj  |  Abureni  |  Nigeria
+  Parsing 13 file(s)…
+  Parsed 3892 verses
+  Validation: 3 issues found / 13 books
+  Imported — upserted: 3892, modified: 0
+
+[116/213] idc  |  Ajiya  |  Nigeria
+  Parsing 4 file(s)…
+  Parsed 3778 verses
+  Validation: 2 issues found / 4 books
+  Imported — upserted: 3778, modified: 0
+
+[117/213] amo  |  Amo  |  Nigeria
+  Parsing 27 file(s)…
+  Parsed 7954 verses
+  Validation: 11 issues found / 27 books
+  Imported — upserted: 7954, modified: 0
+
+[118/213] aqk  |  Aninka  |  Nigeria
+  Parsing 1 file(s)…
+  Parsed 1151 verses
+  Imported — upserted: 1151, modified: 0
+
+[119/213] bsj  |  Bangwinji  |  Nigeria
+  Parsing 26 file(s)…
+  Parsed 7823 verses
+  Validation: 38 issues found / 26 books
+  Imported — upserted: 7823, modified: 0
+
+[120/213] buj  |  Basa-Gurmana  |  Nigeria
+  Parsing 1 file(s)…
+  Parsed 1071 verses
+  Imported — upserted: 1071, modified: 0
+
+[121/213] bvw  |  Boga  |  Nigeria
+  Parsing 3 file(s)…
+  Parsed 2122 verses
+  Imported — upserted: 2122, modified: 0
+
+[122/213] bqcsim  |  Boko  |  Nigeria
+  Parsing 66 file(s)…
+  Parsed 30984 verses
+  Validation: 119 issues found / 66 books
+  Imported — upserted: 30984, modified: 0
+
+[123/213] bus  |  Bokobaru  |  Nigeria
+  Parsing 49 file(s)…
+  Parsed 19389 verses
+  Validation: 62 issues found / 49 books
+  Imported — upserted: 19389, modified: 0
+
+[124/213] jid  |  Bu  |  Nigeria
+  Parsing 27 file(s)…
+  Parsed 7953 verses
+  Validation: 13 issues found / 27 books
+  Imported — upserted: 7953, modified: 0
+
+[125/213] zbu  |  Bu (Bauchi State)  |  Nigeria
+  Parsing 3 file(s)…
+  Parsed 1793 verses
+  Imported — upserted: 1793, modified: 0
+
+[126/213] bqp  |  Busa  |  Nigeria
+  Parsing 65 file(s)…
+  Parsed 25625 verses
+  Validation: 137 issues found / 65 books
+  Imported — upserted: 25625, modified: 0
+
+[127/213] asg  |  Cishingini  |  Nigeria
+  Parsing 31 file(s)…
+  Parsed 19187 verses
+  Validation: 2 issues found / 31 books
+  Imported — upserted: 19187, modified: 0
+
+[128/213] ldb  |  Duya  |  Nigeria
+  Parsing 27 file(s)…
+  Parsed 7940 verses
+  Validation: 24 issues found / 27 books
+  Imported — upserted: 7940, modified: 0
+
+[129/213] eka  |  Ekajuk  |  Nigeria
+  Parsing 39 file(s)…
+  Parsed 15890 verses
+  Validation: 7 issues found / 39 books
+  Imported — upserted: 15890, modified: 0
+
+[130/213] utr  |  Etulo  |  Nigeria
+  Parsing 27 file(s)…
+  Parsed 7959 verses
+  Validation: 2 issues found / 27 books
+  Imported — upserted: 7959, modified: 0
+
+[131/213] gyz  |  Geji  |  Nigeria
+  Parsing 11 file(s)…
+  Parsed 5742 verses
+  Validation: 11 issues found / 11 books
+  Imported — upserted: 5742, modified: 0
+
+[132/213] glwl  |  Glavda  |  Nigeria
+  Parsing 8 file(s)…
+  Parsed 3997 verses
+  Validation: 3 issues found / 8 books
+  Imported — upserted: 3997, modified: 0
+
+[133/213] gdf  |  Guduf-Gava  |  Nigeria
+  Parsing 2 file(s)…
+  Parsed 1749 verses
+  Imported — upserted: 1749, modified: 0
+
+[134/213] hausa  |  Hausa  |  Nigeria
+  Parsing 66 file(s)…
+  Parsed 31087 verses
+  Validation: 23 issues found / 66 books
+  Imported — upserted: 31087, modified: 0
+
+[135/213] hauulb  |  Hausa  |  Nigeria
+  Parsing 27 file(s)…
+  Parsed 7959 verses
+  Validation: 2 issues found / 27 books
+  Imported — upserted: 7959, modified: 0
+
+[136/213] hwo  |  Hwana  |  Nigeria
+  Parsing 27 file(s)…
+  Parsed 7953 verses
+  Validation: 12 issues found / 27 books
+  Imported — upserted: 7953, modified: 0
+
+[137/213] ibo  |  Igbo  |  Nigeria
+  Parsing 66 file(s)…
+  Parsed 31103 verses
+  Validation: 1 issues found / 66 books
+  Imported — upserted: 31103, modified: 0
+
+[138/213] ikkNT  |  Ika  |  Nigeria
+  Parsing 27 file(s)…
+  Parsed 7958 verses
+  Validation: 3 issues found / 27 books
+  Imported — upserted: 7958, modified: 0
+
+[139/213] ikwNT  |  Ikwere  |  Nigeria
+  Parsing 27 file(s)…
+  Parsed 7959 verses
+  Validation: 2 issues found / 27 books
+  Imported — upserted: 7959, modified: 0
+
+[140/213] atgNT  |  Ivbie North-Okpela-Arhe  |  Nigeria
+  Parsing 27 file(s)…
+  Parsed 7949 verses
+  Validation: 16 issues found / 27 books
+  Imported — upserted: 7949, modified: 0
+
+[141/213] jni  |  Janji  |  Nigeria
+  Parsing 27 file(s)…
+  Parsed 7949 verses
+  Validation: 14 issues found / 27 books
+  Imported — upserted: 7949, modified: 0
+
+[142/213] krh  |  Kurama  |  Nigeria
+  Parsing 7 file(s)…
+  Parsed 710 verses
+  Validation: 1 issues found / 7 books
+  Imported — upserted: 710, modified: 0
+
+[143/213] khj  |  Kuturmi  |  Nigeria
+  Parsing 1 file(s)…
+  Parsed 1151 verses
+  Imported — upserted: 1151, modified: 0
+
+[144/213] mfm  |  Marghi South  |  Nigeria
+  Parsing 24 file(s)…
+  Parsed 5840 verses
+  Validation: 4 issues found / 24 books
+  Imported — upserted: 5840, modified: 0
+
+[145/213] mfo  |  Mbe  |  Nigeria
+  Parsing 10 file(s)…
+  Parsed 8106 verses
+  Imported — upserted: 8106, modified: 0
+
+[146/213] mbu  |  Mbula-Bwazza  |  Nigeria
+  Parsing 36 file(s)…
+  Parsed 16540 verses
+  Validation: 40 issues found / 36 books
+  Imported — upserted: 16540, modified: 0
+
+[147/213] sur  |  Mwaghavul  |  Nigeria
+  Parsing 18 file(s)…
+  Parsed 3796 verses
+  Validation: 2 issues found / 18 books
+  Imported — upserted: 3796, modified: 0
+
+[148/213] ninNT  |  Ninzo  |  Nigeria
+  Parsing 27 file(s)…
+  Parsed 7956 verses
+  Validation: 6 issues found / 27 books
+  Imported — upserted: 7956, modified: 0
+
+[149/213] plj  |  Polci  |  Nigeria
+  Parsing 13 file(s)…
+  Parsed 6193 verses
+  Validation: 3 issues found / 13 books
+  Imported — upserted: 6193, modified: 0
+
+[150/213] xsn  |  Sanga  |  Nigeria
+  Parsing 2 file(s)…
+  Parsed 2222 verses
+  Imported — upserted: 2222, modified: 0
+
+[151/213] yer  |  Tarok  |  Nigeria
+  Parsing 32 file(s)…
+  Parsed 10499 verses
+  Validation: 3 issues found / 32 books
+  Imported — upserted: 10499, modified: 0
+
+[152/213] kdlNT  |  Tsikimba  |  Nigeria
+  Parsing 27 file(s)…
+  Parsed 7910 verses
+  Validation: 58 issues found / 27 books
+  Imported — upserted: 7910, modified: 0
+
+[153/213] kdl  |  Tsikimba  |  Nigeria
+  Parsing 5 file(s)…
+  Parsed 1149 verses
+  Validation: 6 issues found / 5 books
+  Imported — upserted: 1149, modified: 0
+
+[154/213] tswNT  |  Tsishingini  |  Nigeria
+  Parsing 27 file(s)…
+  Parsed 7906 verses
+  Validation: 65 issues found / 27 books
+  Imported — upserted: 7906, modified: 0
+
+[155/213] tsw  |  Tsishingini  |  Nigeria
+  Parsing 6 file(s)…
+  Parsed 1929 verses
+  Validation: 2 issues found / 6 books
+  Imported — upserted: 1929, modified: 0
+
+[156/213] gel  |  ut-Ma'in  |  Nigeria
+  Parsing 12 file(s)…
+  Parsed 5255 verses
+  Validation: 17 issues found / 12 books
+  Imported — upserted: 5255, modified: 0
+
+[157/213] wja  |  Waja  |  Nigeria
+  Parsing 11 file(s)…
+  Parsed 1764 verses
+  Validation: 1 issues found / 11 books
+  Imported — upserted: 1764, modified: 0
+
+[158/213] yor  |  Yorùbá  |  Nigeria
+  Parsing 66 file(s)…
+  Parsed 31087 verses
+  Validation: 23 issues found / 66 books
+  Imported — upserted: 31087, modified: 0
+
+[159/213] knf  |  Mankanya  |  Senegal
+  Parsing 28 file(s)…
+  Parsed 9465 verses
+  Validation: 34 issues found / 28 books
+  Imported — upserted: 9465, modified: 0
+
+[160/213] sav  |  Saafi-Saafi  |  Senegal
+  Parsing 30 file(s)…
+  Parsed 10672 verses
+  Validation: 79 issues found / 30 books
+  Imported — upserted: 10672, modified: 0
+
+[161/213] wolmbs  |  Wolof  |  Senegal
+  Parsing 74 file(s)…
+  Parsed 31128 verses
+  Validation: 56 issues found / 66 books
+  Imported — upserted: 31128, modified: 0
+
+[162/213] wol2010  |  Wolof  |  Senegal
+  Parsing 27 file(s)…
+  Parsed 7918 verses
+  Validation: 53 issues found / 27 books
+  Imported — upserted: 7918, modified: 0
+
+[163/213] som  |  Somali  |  Somalia
+  Parsing 66 file(s)…
+  Parsed 31103 verses
+  Validation: 1 issues found / 66 books
+  Imported — upserted: 31103, modified: 0
+
+[164/213] pga  |  Arabic, Sudanese Creole  |  South Sudan
+  Parsing 5 file(s)…
+  Parsed 375 verses
+  Imported — upserted: 375, modified: 0
+
+[165/213] mgc  |  Morokodo  |  South Sudan
+  Parsing 6 file(s)…
+  Parsed 3827 verses
+  Validation: 25 issues found / 6 books
+  Imported — upserted: 3827, modified: 0
+
+[166/213] dikNT  |  Dinka, Southwestern  |  Sudan
+  Parsing 27 file(s)…
+  Parsed 7906 verses
+  Validation: 58 issues found / 27 books
+  Imported — upserted: 7906, modified: 0
+
+[167/213] jum  |  Jumjum  |  Sudan
+  Parsing 2 file(s)…
+  Parsed 2601 verses
+  Validation: 4 issues found / 2 books
+  Imported — upserted: 2601, modified: 0
+
+[168/213] shj  |  Shatt  |  Sudan
+  Parsing 1 file(s)…
+  Parsed 1149 verses
+  Validation: 3 issues found / 1 books
+  Imported — upserted: 1149, modified: 0
+
+[169/213] udu  |  Uduk  |  Sudan
+  Parsing 30 file(s)…
+  Parsed 12496 verses
+  Validation: 3 issues found / 30 books
+  Imported — upserted: 12496, modified: 0
+
+[170/213] bou  |  Bondei  |  Tanzania
+  Parsing 4 file(s)…
+  Parsed 3779 verses
+  Imported — upserted: 3779, modified: 0
+
+[171/213] ikz  |  Ikizu  |  Tanzania
+  Parsing 27 file(s)…
+  Parsed 7957 verses
+  Validation: 4 issues found / 27 books
+  Imported — upserted: 7957, modified: 0
+
+[172/213] isn  |  Isanzu  |  Tanzania
+  Parsing 27 file(s)…
+  Parsed 7952 verses
+  Validation: 13 issues found / 27 books
+  Imported — upserted: 7952, modified: 0
+
+[173/213] reg  |  Kara  |  Tanzania
+  Parsing 27 file(s)…
+  Parsed 7951 verses
+  Validation: 12 issues found / 27 books
+  Imported — upserted: 7951, modified: 0
+
+[174/213] zgam  |  Kinga  |  Tanzania
+  Parsing 26 file(s)…
+  Parsed 7907 verses
+  Validation: 11 issues found / 26 books
+  Imported — upserted: 7907, modified: 0
+
+[175/213] kiz  |  Kisi  |  Tanzania
+  Parsing 27 file(s)…
+  Parsed 7940 verses
+  Validation: 20 issues found / 27 books
+  Imported — upserted: 7940, modified: 0
+
+[176/213] zajp  |  Kizalamo  |  Tanzania
+  Parsing 29 file(s)…
+  Parsed 10700 verses
+  Validation: 11 issues found / 29 books
+  Imported — upserted: 10700, modified: 0
+
+[177/213] kdc  |  Kutu  |  Tanzania
+  Parsing 39 file(s)…
+  Parsed 20053 verses
+  Validation: 2 issues found / 39 books
+  Imported — upserted: 20053, modified: 0
+
+[178/213] kdc2014  |  Kutu  |  Tanzania
+  Parsing 27 file(s)…
+  Parsed 7959 verses
+  Validation: 2 issues found / 27 books
+  Imported — upserted: 7959, modified: 0
+
+[179/213] cwe  |  Kwere  |  Tanzania
+  Parsing 32 file(s)…
+  Parsed 13806 verses
+  Validation: 9 issues found / 32 books
+  Imported — upserted: 13806, modified: 0
+
+[180/213] ruf  |  Luguru  |  Tanzania
+  Parsing 27 file(s)…
+  Parsed 7957 verses
+  Validation: 6 issues found / 27 books
+  Imported — upserted: 7957, modified: 0
+
+[181/213] mgv  |  Matengo  |  Tanzania
+  Parsing 27 file(s)…
+  Parsed 7959 verses
+  Validation: 2 issues found / 27 books
+  Imported — upserted: 7959, modified: 0
+
+[182/213] mgw  |  Matumbi  |  Tanzania
+  Parsing 12 file(s)…
+  Parsed 5616 verses
+  Validation: 14 issues found / 12 books
+  Imported — upserted: 5616, modified: 0
+
+[183/213] mpa  |  Mpoto  |  Tanzania
+  Parsing 27 file(s)…
+  Parsed 7959 verses
+  Validation: 2 issues found / 27 books
+  Imported — upserted: 7959, modified: 0
+
+[184/213] mwe  |  Mwera  |  Tanzania
+  Parsing 27 file(s)…
+  Parsed 7959 verses
+  Validation: 2 issues found / 27 books
+  Imported — upserted: 7959, modified: 0
+
+[185/213] ndj  |  Ndamba  |  Tanzania
+  Parsing 27 file(s)…
+  Parsed 7958 verses
+  Validation: 4 issues found / 27 books
+  Imported — upserted: 7958, modified: 0
+
+[186/213] dne  |  Ndendeule  |  Tanzania
+  Parsing 27 file(s)…
+  Parsed 7959 verses
+  Validation: 2 issues found / 27 books
+  Imported — upserted: 7959, modified: 0
+
+[187/213] ndg  |  Ndengereko  |  Tanzania
+  Parsing 27 file(s)…
+  Parsed 7939 verses
+  Validation: 22 issues found / 27 books
+  Imported — upserted: 7939, modified: 0
+
+[188/213] njd  |  Ndonde Hamba  |  Tanzania
+  Parsing 1 file(s)…
+  Parsed 1071 verses
+  Imported — upserted: 1071, modified: 0
+
+[189/213] nww  |  Ndwewe  |  Tanzania
+  Parsing 27 file(s)…
+  Parsed 7959 verses
+  Validation: 2 issues found / 27 books
+  Imported — upserted: 7959, modified: 0
+
+[190/213] nnq  |  Ngindo  |  Tanzania
+  Parsing 27 file(s)…
+  Parsed 7959 verses
+  Validation: 2 issues found / 27 books
+  Imported — upserted: 7959, modified: 0
+
+[191/213] xnj  |  Ngoni  |  Tanzania
+  Parsing 27 file(s)…
+  Parsed 7959 verses
+  Validation: 2 issues found / 27 books
+  Imported — upserted: 7959, modified: 0
+
+[192/213] ngp  |  Nguu  |  Tanzania
+  Parsing 27 file(s)…
+  Parsed 7958 verses
+  Validation: 4 issues found / 27 books
+  Imported — upserted: 7958, modified: 0
+
+[193/213] poy  |  Pogolo  |  Tanzania
+  Parsing 27 file(s)…
+  Parsed 7959 verses
+  Validation: 2 issues found / 27 books
+  Imported — upserted: 7959, modified: 0
+
+[194/213] lag  |  Rangi  |  Tanzania
+  Parsing 27 file(s)…
+  Parsed 7957 verses
+  Validation: 5 issues found / 27 books
+  Imported — upserted: 7957, modified: 0
+
+[195/213] sbk  |  Safwa  |  Tanzania
+  Parsing 27 file(s)…
+  Parsed 7951 verses
+  Validation: 16 issues found / 27 books
+  Imported — upserted: 7951, modified: 0
+
+[196/213] swh1850  |  Swahili  |  Tanzania
+  Parsing 26 file(s)…
+  Parsed 7853 verses
+  Imported — upserted: 7853, modified: 0
+
+[197/213] swhonmm  |  Swahili  |  Tanzania
+  Parsing 66 file(s)…
+  Parsed 31103 verses
+  Validation: 1 issues found / 66 books
+  Imported — upserted: 31103, modified: 0
+
+[198/213] swhulb  |  Swahili  |  Tanzania
+  Parsing 66 file(s)…
+  Parsed 31101 verses
+  Validation: 7 issues found / 66 books
+  Imported — upserted: 31101, modified: 0
+
+[199/213] vid  |  Vidunda  |  Tanzania
+  Parsing 53 file(s)…
+  Parsed 22631 verses
+  Validation: 13 issues found / 53 books
+  Imported — upserted: 22631, modified: 0
+
+[200/213] wbi  |  Vwanji  |  Tanzania
+  Parsing 27 file(s)…
+  Parsed 7948 verses
+  Validation: 16 issues found / 27 books
+  Imported — upserted: 7948, modified: 0
+
+[201/213] zak  |  Zanaki  |  Tanzania
+  Parsing 27 file(s)…
+  Parsed 7937 verses
+  Validation: 27 issues found / 27 books
+  Imported — upserted: 7937, modified: 0
+
+[202/213] zaj  |  Zaramo  |  Tanzania
+  Parsing 27 file(s)…
+  Parsed 7956 verses
+  Validation: 7 issues found / 27 books
+  Imported — upserted: 7956, modified: 0
+
+[203/213] ziw  |  Zigua  |  Tanzania
+  Parsing 27 file(s)…
+  Parsed 7959 verses
+  Validation: 2 issues found / 27 books
+  Imported — upserted: 7959, modified: 0
+
+[204/213] zin  |  Zinza  |  Tanzania
+  Parsing 27 file(s)…
+  Parsed 7945 verses
+  Validation: 20 issues found / 27 books
+  Imported — upserted: 7945, modified: 0
+
+[205/213] gngNT  |  Ngangam  |  Togo
+  Parsing 27 file(s)…
+  Parsed 7945 verses
+  Validation: 20 issues found / 27 books
+  Imported — upserted: 7945, modified: 0
+
+[206/213] lug  |  Luganda  |  Uganda
+  Parsing 66 file(s)…
+  Parsed 31104 verses
+  Validation: 2 issues found / 66 books
+  Imported — upserted: 31104, modified: 0
+
+[207/213] lth  |  Thur  |  Uganda
+  Parsing 20 file(s)…
+  Parsed 8410 verses
+  Validation: 3 issues found / 20 books
+  Imported — upserted: 8410, modified: 0
+
+[208/213] bwc  |  Bwile  |  Zambia
+  Parsing 3 file(s)…
+  Parsed 1226 verses
+  Imported — upserted: 1226, modified: 0
+
+[209/213] lyn  |  Luyana  |  Zambia
+  Parsing 27 file(s)…
+  Parsed 7959 verses
+  Validation: 2 issues found / 27 books
+  Imported — upserted: 7959, modified: 0
+
+[210/213] sby  |  Soli  |  Zambia
+  Parsing 27 file(s)…
+  Parsed 7959 verses
+  Validation: 2 issues found / 27 books
+  Imported — upserted: 7959, modified: 0
+
+[211/213] sna  |  chiShona  |  Zimbabwe
+  Parsing 66 file(s)…
+  Parsed 31103 verses
+  Validation: 1 issues found / 66 books
+  Imported — upserted: 31103, modified: 0
+
+[212/213] dov  |  Dombe  |  Zimbabwe
+  Parsing 27 file(s)…
+  Parsed 7954 verses
+  Validation: 9 issues found / 27 books
+  Imported — upserted: 7954, modified: 0
+
+[213/213] nde  |  Ndebele  |  Zimbabwe
+  Parsing 66 file(s)…
+  Parsed 31103 verses
+  Validation: 1 issues found / 66 books
+  Imported — upserted: 31103, modified: 0
+
+============================================================
+Finished: 213/213 translations imported successfully

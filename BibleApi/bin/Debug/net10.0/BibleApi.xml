@@ -1,0 +1,108 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>BibleApi</name>
+    </assembly>
+    <members>
+        <member name="T:BibleApi.Models.ApiResponse`1">
+            <summary>
+            Standard API envelope wrapping every response.
+            List endpoints include pagination fields; single-item endpoints use count=1, totalPages=1.
+            </summary>
+        </member>
+        <member name="M:BibleApi.Models.ApiResponse`1.#ctor(`0,System.Int32,System.Int64,System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Standard API envelope wrapping every response.
+            List endpoints include pagination fields; single-item endpoints use count=1, totalPages=1.
+            </summary>
+        </member>
+        <member name="T:BibleApi.Models.VerseDto">
+            <summary>A single Bible verse with full translation and location metadata.</summary>
+        </member>
+        <member name="M:BibleApi.Models.VerseDto.#ctor(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32,System.String,System.String)">
+            <summary>A single Bible verse with full translation and location metadata.</summary>
+        </member>
+        <member name="T:BibleApi.Models.ChapterDto">
+            <summary>All verses in one chapter.</summary>
+        </member>
+        <member name="M:BibleApi.Models.ChapterDto.#ctor(System.String,System.String,System.String,System.String,System.String,System.String,System.Int32,System.String,System.Collections.Generic.List{BibleApi.Models.VerseDto})">
+            <summary>All verses in one chapter.</summary>
+        </member>
+        <member name="T:BibleApi.Models.TranslationDto">
+            <summary>Metadata for one Bible translation.</summary>
+        </member>
+        <member name="M:BibleApi.Models.TranslationDto.#ctor(System.String,System.String,System.String,System.String,System.String,System.String,System.Int32,System.Collections.Generic.List{System.String},System.Boolean,System.Boolean,System.String)">
+            <summary>Metadata for one Bible translation.</summary>
+        </member>
+        <member name="T:BibleApi.Models.CountryDto">
+            <summary>A country that has at least one imported Bible translation.</summary>
+        </member>
+        <member name="M:BibleApi.Models.CountryDto.#ctor(System.String,System.String,System.Int32,System.Collections.Generic.List{System.String})">
+            <summary>A country that has at least one imported Bible translation.</summary>
+        </member>
+        <member name="T:BibleApi.Models.BookDto">
+            <summary>A book available within a translation.</summary>
+        </member>
+        <member name="M:BibleApi.Models.BookDto.#ctor(System.String,System.String,System.String)">
+            <summary>A book available within a translation.</summary>
+        </member>
+        <member name="T:BibleApi.Models.LanguageDto">
+            <summary>A language with its available Bible translations in a country.</summary>
+        </member>
+        <member name="M:BibleApi.Models.LanguageDto.#ctor(System.String,System.String,System.String,System.String,System.Int32,System.Collections.Generic.List{BibleApi.Models.LanguageTranslationDto})">
+            <summary>A language with its available Bible translations in a country.</summary>
+        </member>
+        <member name="T:BibleApi.Models.LanguageTranslationDto">
+            <summary>A translation summary nested inside a LanguageDto.</summary>
+        </member>
+        <member name="M:BibleApi.Models.LanguageTranslationDto.#ctor(System.String,System.String,System.String)">
+            <summary>A translation summary nested inside a LanguageDto.</summary>
+        </member>
+        <member name="T:BibleApi.Models.BiblePassageDto">
+            <summary>
+            One translation's passage — verses combined into a single readable text block.
+            Each verse is prefixed with its number: "1text 2text 3text…"
+            </summary>
+        </member>
+        <member name="M:BibleApi.Models.BiblePassageDto.#ctor(System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.String,System.Int32,System.Int32,System.Int32,System.String,System.String)">
+            <summary>
+            One translation's passage — verses combined into a single readable text block.
+            Each verse is prefixed with its number: "1text 2text 3text…"
+            </summary>
+        </member>
+        <member name="T:BibleApi.Models.ErrorDto">
+            <summary>Standard error response.</summary>
+        </member>
+        <member name="M:BibleApi.Models.ErrorDto.#ctor(System.String)">
+            <summary>Standard error response.</summary>
+        </member>
+        <member name="M:BibleApi.Services.TranslationService.GetCountriesAsync(System.Int32,System.Int32)">
+            <summary>
+            Returns only countries that have at least one imported Bible translation,
+            sorted alphabetically, with pagination.
+            </summary>
+        </member>
+        <member name="M:BibleApi.Services.TranslationService.GetTranslationsAsync(System.String,System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            Returns translations filtered by optional country / language / testament scope, with pagination.
+            testament: "full bible" | "new testament" | "old testament"
+            </summary>
+        </member>
+        <member name="M:BibleApi.Services.TranslationService.GetLanguagesAsync(System.String,System.Int32,System.Int32)">
+            <summary>
+            Returns languages grouped with their translations, optionally filtered by country.
+            </summary>
+        </member>
+        <member name="M:BibleApi.Services.VerseService.LookupAsync(System.String,System.Int32,System.Nullable{System.Int32},System.Nullable{System.Int32},System.Nullable{System.Int32},System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            Lookup verses by book/chapter/verse(s) scoped to language and/or country.
+            Returns one BiblePassageDto per matching translation, with verses combined into a single text.
+            </summary>
+        </member>
+        <member name="T:Program">
+            <summary>
+            Auto-generated public partial Program class for top-level statement apps.
+            </summary>
+        </member>
+    </members>
+</doc>

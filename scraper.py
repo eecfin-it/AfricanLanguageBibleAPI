@@ -378,7 +378,10 @@ def run_pipeline(args):
             print(f"  Parsing {len(usfm_files)} file(s)…")
             all_verses: list[dict] = []
             for f in usfm_files:
-                all_verses.extend(parse_usfm(str(f)))
+                try:
+                    all_verses.extend(parse_usfm(str(f)))
+                except Exception as exc:
+                    print(f"  Parse error in {f.name}: {exc} — skipping file")
             print(f"  Parsed {len(all_verses)} verses")
 
             # Validate (log issues but don't abort)
