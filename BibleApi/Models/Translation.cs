@@ -1,3 +1,4 @@
+using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
 
 namespace BibleApi.Models;
@@ -5,6 +6,9 @@ namespace BibleApi.Models;
 public class Translation
 {
     [BsonId]
+    [BsonRepresentation(BsonType.ObjectId)]
+    public string? Id { get; set; }
+
     [BsonElement("translation_id")]
     public string TranslationId { get; set; } = "";
 

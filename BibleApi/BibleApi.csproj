@@ -5,11 +5,16 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>BibleApi</RootNamespace>
+    <!-- Generate XML docs so Swashbuckle can display model summaries -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Suppress CS1591 — missing XML doc on public members we didn't annotate -->
+    <NoWarn>$(NoWarn);1591</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="MongoDB.Driver" Version="3.*" />
-    <PackageReference Include="Swashbuckle.AspNetCore" Version="7.*" />
+    <PackageReference Include="MongoDB.Driver"                  Version="3.*" />
+    <PackageReference Include="Swashbuckle.AspNetCore"          Version="7.*" />
+    <PackageReference Include="Swashbuckle.AspNetCore.Annotations" Version="7.*" />
   </ItemGroup>
 
 </Project>
